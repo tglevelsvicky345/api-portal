@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TG Levels — API Review Portal</title>
+  <meta name="description" content="Internal Screen-wise API Review Portal for TG Levels — browse Figma screens, click pins, and instantly review full API contracts without Postman or Swagger." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%236366f1'/><text y='22' x='5' font-size='18' font-weight='900' fill='white' font-family='sans-serif'>TG</text></svg>" />
+</head>
+<body>
+<div id="app">
+  <!-- Sidebar -->
+  <nav id="sidebar" aria-label="Module navigation">
+    <div class="sidebar-logo">
+      <div class="logo-mark">TG</div>
+      <div class="logo-text">TG <span>Levels</span></div>
+    </div>
+    <div class="sidebar-section-label">Modules</div>
+    <ul class="sidebar-nav" id="sidebar-nav" role="list"></ul>
+  </nav>
+
+  <!-- Main -->
+  <div id="main-wrapper">
+    <!-- Header -->
+    <header id="header">
+      <div id="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input type="search" id="global-search" placeholder="Search endpoints, permissions, modules…" autocomplete="off" aria-label="Global search" />
+        <div class="search-results-dropdown" id="search-dropdown" role="listbox"></div>
+      </div>
+      <div class="header-right">
+        <button class="header-btn" id="btn-add-module" title="Add Module">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          Add Module
+        </button>
+        <button class="header-btn" id="btn-import-doc" title="Import API Document">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          Import Doc
+        </button>
+        <div class="header-divider"></div>
+        <button class="header-btn" id="btn-export-data" title="Export all data as a shareable file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export
+        </button>
+        <button class="header-btn" id="btn-import-data" title="Import data from a shared file">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Import
+        </button>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main id="content" role="main"></main>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+<!-- Pin Contract View Modal -->
+<div class="modal-overlay" id="contract-modal" role="dialog" aria-modal="true" aria-labelledby="contract-modal-title">
+  <div class="modal" id="contract-modal-box">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-pin-badge">
+          <div class="modal-pin-num" id="cm-pin-num">1</div>
+          <span id="cm-pin-label">Pin 1</span>
+        </div>
+        <div class="modal-title" id="contract-modal-title"></div>
+        <div class="modal-subtitle" id="cm-subtitle"></div>
+      </div>
+      <button class="modal-close" id="contract-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body" id="contract-modal-body"></div>
+  </div>
+</div>
+
+<!-- Contract Edit Modal -->
+<div class="modal-overlay" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+  <div class="modal" style="max-width:740px">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-title" id="edit-modal-title">Edit Pin Contract</div>
+        <div class="modal-subtitle">Fill in the API contract details for this pin</div>
+      </div>
+      <button class="modal-close" id="edit-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="contract-form" autocomplete="off">
+        <div class="form-grid">
+          <!-- Pin Status Type Selector -->
+          <div class="form-group full">
+            <label class="form-label">Pin Status *</label>
+            <div class="pin-type-selector" id="pin-type-selector">
+              <label class="pin-type-opt" id="pt-integrated" title="Endpoint is already integrated in the app">
+                <input type="radio" name="pin-type" value="integrated" />
+                <span class="pin-type-swatch" style="background:#16a34a"></span>
+                🟢 Integrated API
+              </label>
+              <label class="pin-type-opt" id="pt-available" title="Endpoint is built and available but not yet integrated">
+                <input type="radio" name="pin-type" value="available" />
+                <span class="pin-type-swatch" style="background:#ea580c"></span>
+                🟠 Available API
+              </label>
+              <label class="pin-type-opt selected-requirement" id="pt-requirement" title="Endpoint is a requirement — not yet built">
+                <input type="radio" name="pin-type" value="requirement" checked />
+                <span class="pin-type-swatch" style="background:#e53e3e"></span>
+                🔴 Requirement
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-title">Title *</label>
+            <input class="form-input" id="f-title" type="text" placeholder="e.g. Load Users" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-used-by">Used By</label>
+            <input class="form-input" id="f-used-by" type="text" placeholder="e.g. User Grid, Stats Panel" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-method">Method *</label>
+            <select class="form-select form-input" id="f-method" required>
+              <option value="GET">GET</option>
+              <option value="POST">POST</option>
+              <option value="PUT">PUT</option>
+              <option value="PATCH">PATCH</option>
+              <option value="DELETE">DELETE</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="f-permission">Permission</label>
+            <input class="form-input" id="f-permission" type="text" placeholder="e.g. admin.user.view" />
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="f-endpoint">Endpoint *</label>
+            <input class="form-input" id="f-endpoint" type="text" placeholder="e.g. /api/v1/admin/users" required />
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="f-query-params">Query Parameters <span class="form-hint">(comma-separated: search, status, page)</span></label>
+            <input class="form-input" id="f-query-params" type="text" placeholder="search, status, page, limit" />
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="f-request-body">Request Body <span class="form-hint">(JSON)</span></label>
+            <textarea class="form-textarea" id="f-request-body" rows="4" placeholder='{"key": "value"}'></textarea>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="f-response">Expected Response <span class="form-hint">(JSON)</span></label>
+            <textarea class="form-textarea" id="f-response" rows="5" placeholder='{"success": true, "data": []}'></textarea>
+          </div>
+          <div class="form-group full">
+            <label class="form-label" for="f-notes">Business Notes <span class="form-hint">(optional)</span></label>
+            <textarea class="form-textarea" id="f-notes" rows="2" placeholder="Any important context or business rules…"></textarea>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="edit-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="edit-modal-save">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Save Contract
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Module Modal -->
+<div class="modal-overlay" id="module-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:480px">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-title" id="module-modal-title">Add Module</div>
+        <div class="modal-subtitle">Create a new navigation module</div>
+      </div>
+      <button class="modal-close" id="module-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label class="form-label" for="m-name">Module Name *</label>
+          <input class="form-input" id="m-name" type="text" placeholder="e.g. Payments" required />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="m-icon">Icon (emoji)</label>
+          <input class="form-input" id="m-icon" type="text" placeholder="💳" maxlength="4" />
+        </div>
+        <div class="form-group full">
+          <label class="form-label" for="m-desc">Description</label>
+          <textarea class="form-textarea" id="m-desc" rows="2" placeholder="What does this module handle?"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="module-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="module-modal-save">Create Module</button>
+    </div>
+  </div>
+</div>
+
+<!-- Rename Screen Modal -->
+<div class="modal-overlay" id="rename-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-title">Rename Screen</div>
+      </div>
+      <button class="modal-close" id="rename-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label" for="rename-input">Screen Name</label>
+        <input class="form-input" id="rename-input" type="text" placeholder="e.g. User List" />
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="rename-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="rename-modal-save">Rename</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Dialog -->
+<div class="modal-overlay" id="confirm-modal" role="alertdialog" aria-modal="true">
+  <div class="confirm-dialog">
+    <div class="confirm-icon" id="confirm-icon">🗑️</div>
+    <div class="confirm-title" id="confirm-title">Are you sure?</div>
+    <div class="confirm-body" id="confirm-body">This action cannot be undone.</div>
+    <div class="confirm-actions">
+      <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Import Doc Modal -->
+<div class="modal-overlay" id="import-modal" role="dialog" aria-modal="true">
+  <div class="modal" style="max-width:560px">
+    <div class="modal-header">
+      <div class="modal-title-group">
+        <div class="modal-title">Import API Document</div>
+        <div class="modal-subtitle">Paste text from your PDF/Word API contract</div>
+      </div>
+      <button class="modal-close" id="import-modal-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group" style="margin-bottom:14px">
+        <label class="form-label" for="import-module-select">Target Module</label>
+        <select class="form-select form-input" id="import-module-select"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="import-text">Paste API Contract Text</label>
+        <textarea class="form-textarea" id="import-text" rows="12"
+          placeholder="# Pin 1 — Load Users&#10;GET /api/v1/admin/users&#10;Permission: admin.user.view&#10;Query Parameters: search, status, page, limit&#10;Response: {&quot;success&quot;: true}&#10;&#10;# Pin 2 — Get User Details&#10;GET /api/v1/admin/users/:id&#10;..."></textarea>
+      </div>
+      <div class="notes-box mt-8" style="font-size:12px;color:var(--text-secondary)">
+        <strong style="color:var(--yellow)">Format tip:</strong> Each pin block should start with <code># Pin N — Title</code>, followed by <code>METHOD /endpoint</code>, then optional fields like <code>Permission:</code>, <code>Query Parameters:</code>, <code>Request Body:</code>, <code>Response:</code>, <code>Used By:</code>, <code>Notes:</code>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="import-modal-cancel">Cancel</button>
+      <button class="btn btn-primary" id="import-modal-parse">Parse & Import</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hidden file inputs -->
+<input type="file" id="screenshot-file-input" accept="image/*" style="display:none" />
+<input type="file" id="data-import-file-input" accept=".json" style="display:none" />
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TG Levels – Communities Management</title>
+  <meta name="description" content="TG Levels Super Admin – Manage communities, sub-communities, access types, and research analyst assignments." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-box">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+          <rect width="22" height="22" rx="5" fill="#1E40AF"/>
+          <text x="11" y="15.5" text-anchor="middle" font-family="Inter,sans-serif" font-weight="800" font-size="13" fill="white">TG</text>
+        </svg>
+      </div>
+      <span class="logo-text">TG Levels</span>
+    </div>
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <ul>
+      <li><a href="#" class="nav-item" data-label="Dashboard">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        <span class="nav-label">Dashboard</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Stats">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
+        <span class="nav-label">Stats</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="User Management">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <span class="nav-label">User Management</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Access Management">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+        <span class="nav-label">Access Management</span>
+      </a></li>
+      <li><a href="#" class="nav-item active" data-label="Community Mgmt">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+        <span class="nav-label">Community Mgmt</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Research Analyst Mgmt">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg></span>
+        <span class="nav-label">Research Analyst Mgmt</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Payments">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
+        <span class="nav-label">Payments</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Reports & Exports">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></span>
+        <span class="nav-label">Reports &amp; Exports</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Feedback & Support">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="nav-label">Feedback &amp; Support</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Content Management">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></span>
+        <span class="nav-label">Content Management</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Admin Roles">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span class="nav-label">Admin Roles</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Audit Logs">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        <span class="nav-label">Audit Logs</span>
+      </a></li>
+      <li><a href="#" class="nav-item nav-notifications" data-label="Notifications">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+        <span class="nav-label">Notifications</span>
+        <span class="nav-badge">3</span>
+      </a></li>
+      <li><a href="#" class="nav-item" data-label="Settings">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg></span>
+        <span class="nav-label">Settings</span>
+      </a></li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <span>Protected Session</span>
+  </div>
+</aside>
+
+<!-- ===== MAIN WRAPPER ===== -->
+<div class="main-wrapper" id="mainWrapper">
+
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="header-left">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <span class="bc-home">Dashboard</span>
+        <span class="bc-sep">/</span>
+        <span class="bc-current">Communities Management</span>
+      </nav>
+    </div>
+    <div class="header-center">
+      <div class="header-search">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="globalSearch" placeholder="Search communities, sub-comms, RAs..." autocomplete="off" />
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="header-icon-btn" aria-label="Notifications" id="headerNotifBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="header-badge"></span>
+      </button>
+      <div class="user-profile">
+        <div class="user-avatar">RS</div>
+        <div class="user-info">
+          <span class="user-name">Rahul Sharma</span>
+          <span class="user-role">SUPER ADMIN</span>
+        </div>
+        <svg class="chevron-down" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header">
+      <div class="page-header-left">
+        <h1 class="page-title">Communities Management</h1>
+        <p class="page-subtitle">Manage communities, sub-communities, access types, and research analyst assignments.</p>
+      </div>
+      <div class="page-header-actions">
+        <button class="btn btn-outline" id="exportDataBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Data
+        </button>
+        <button class="btn btn-icon" id="refreshBtn" aria-label="Refresh">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+        <button class="btn btn-primary" id="addCommunityBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Community
+        </button>
+      </div>
+    </div>
+
+    <!-- STATS CARDS -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-blue">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Total Communities</span>
+          <span class="stat-value" id="statTotal">4</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Active Communities</span>
+          <span class="stat-value" id="statActive">2</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-yellow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Deactivated Communities</span>
+          <span class="stat-value" id="statDeactivated">1</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon stat-icon-gray">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+        </div>
+        <div class="stat-info">
+          <span class="stat-label">Archived Communities</span>
+          <span class="stat-value" id="statArchived">1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FILTER PANEL -->
+    <div class="filter-panel">
+      <div class="filter-search-row">
+        <div class="filter-search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="tableSearch" placeholder="Search by community name, sub-community name, or RA name" autocomplete="off" />
+        </div>
+      </div>
+      <div class="filter-dropdowns-row">
+        <div class="filter-group">
+          <div class="custom-select" id="filterCommunity">
+            <div class="custom-select-selected" tabindex="0">
+              <span class="filter-label-prefix">Community:</span>
+              <span class="filter-value-text">All Communities</span>
+              <svg class="sel-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="custom-select-dropdown">
+              <div class="custom-select-option selected" data-value="">All Communities</div>
+              <div class="custom-select-option" data-value="Nifty">Nifty</div>
+              <div class="custom-select-option" data-value="Equity">Equity</div>
+              <div class="custom-select-option" data-value="Commodity">Commodity</div>
+              <div class="custom-select-option" data-value="Swing">Swing</div>
+            </div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="custom-select" id="filterStatus">
+            <div class="custom-select-selected" tabindex="0">
+              <span class="filter-label-prefix">Status:</span>
+              <span class="filter-value-text">All</span>
+              <svg class="sel-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="custom-select-dropdown">
+              <div class="custom-select-option selected" data-value="">All</div>
+              <div class="custom-select-option" data-value="Active">Active</div>
+              <div class="custom-select-option" data-value="Deactivated">Deactivated</div>
+              <div class="custom-select-option" data-value="Archived">Archived</div>
+            </div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="custom-select" id="filterAccess">
+            <div class="custom-select-selected" tabindex="0">
+              <span class="filter-label-prefix">Access Type:</span>
+              <span class="filter-value-text">All</span>
+              <svg class="sel-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="custom-select-dropdown">
+              <div class="custom-select-option selected" data-value="">All</div>
+              <div class="custom-select-option" data-value="Paid">Paid</div>
+              <div class="custom-select-option" data-value="Free">Free</div>
+              <div class="custom-select-option" data-value="Paid Alumni">Paid Alumni</div>
+            </div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <div class="custom-select" id="filterRA">
+            <div class="custom-select-selected" tabindex="0">
+              <span class="filter-label-prefix">Assigned RA:</span>
+              <span class="filter-value-text">All RAs</span>
+              <svg class="sel-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+            <div class="custom-select-dropdown">
+              <div class="custom-select-option selected" data-value="">All RAs</div>
+              <div class="custom-select-option" data-value="Raj K.">Raj K.</div>
+              <div class="custom-select-option" data-value="Anit S.">Anit S.</div>
+              <div class="custom-select-option" data-value="Priya M.">Priya M.</div>
+              <div class="custom-select-option" data-value="Sneha P.">Sneha P.</div>
+              <div class="custom-select-option" data-value="Vikram S.">Vikram S.</div>
+            </div>
+          </div>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-outline btn-sm" id="resetFiltersBtn">Reset Filters</button>
+          <button class="btn btn-primary btn-sm" id="applyFiltersBtn">Apply Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMUNITIES TABLE -->
+    <div class="table-card">
+      <div class="table-wrapper">
+        <table class="communities-table" id="communitiesTable">
+          <thead>
+            <tr>
+              <th class="col-name">COMMUNITY NAME</th>
+              <th class="col-access">ACCESS TYPE</th>
+              <th class="col-members">MEMBERS</th>
+              <th class="col-ra">ASSIGNED RA</th>
+              <th class="col-status">STATUS</th>
+              <th class="col-actions">ACTIONS</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" style="display:none;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#CBD5E1" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <p>No communities match your search or filters.</p>
+        </div>
+      </div>
+      <div class="pagination-bar">
+        <span class="pagination-info" id="paginationInfo">Showing 1-4 of 4 communities</span>
+        <div class="pagination-controls">
+          <button class="page-btn" id="prevPageBtn" disabled>&lsaquo; Previous</button>
+          <button class="page-btn page-btn-active" id="page1Btn">1</button>
+          <button class="page-btn" id="nextPageBtn" disabled>Next &rsaquo;</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Add / Edit Community Modal -->
+<div class="modal-overlay" id="communityModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Add Community</h2>
+      <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="editCommunityId" />
+      <div class="form-group">
+        <label for="inputName">Community Name</label>
+        <input type="text" id="inputName" placeholder="e.g. Equity" />
+      </div>
+      <div class="form-group">
+        <label for="inputAccess">Access Type</label>
+        <select id="inputAccess">
+          <option value="Paid">Paid</option>
+          <option value="Free">Free</option>
+          <option value="Paid Alumni">Paid Alumni</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="inputMembers">Members</label>
+        <input type="number" id="inputMembers" placeholder="e.g. 1200" min="0" />
+      </div>
+      <div class="form-group">
+        <label for="inputRA">Assigned RA</label>
+        <input type="text" id="inputRA" placeholder="e.g. Raj K., Anit S." />
+      </div>
+      <div class="form-group">
+        <label for="inputStatus">Status</label>
+        <select id="inputStatus">
+          <option value="Active">Active</option>
+          <option value="Deactivated">Deactivated</option>
+          <option value="Archived">Archived</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="cancelModal">Cancel</button>
+      <button class="btn btn-primary" id="saveModal">Create Community</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal-box modal-box-sm">
+    <div class="modal-header">
+      <h2 class="modal-title" id="confirmTitle">Confirm Action</h2>
+      <button class="modal-close" id="closeConfirm" aria-label="Close">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirmMessage" class="confirm-msg">Are you sure you want to proceed?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="cancelConfirm">Cancel</button>
+      <button class="btn btn-danger" id="okConfirm">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- Sidebar overlay for mobile -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
